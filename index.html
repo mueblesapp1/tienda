@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muebles La Pascua · Catálogo</title>
+<meta name="description" content="Colchones, camas, muebles y más en Valle de la Pascua. Precios en $ y Bs. Disponible con Cashea.">
+<meta property="og:title" content="Muebles La Pascua · Despierta feliz">
+<meta property="og:description" content="Mira nuestro catálogo con precios. Av. Rómulo Gallegos, frente a Banesco, Valle de la Pascua.">
+<meta property="og:image" content="icon.png">
+<meta name="theme-color" content="#0F2A47">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0F2A47;--a:#F29F05;--bg:#F6F4EF;--t:#1b2533;--m:#6b7482;--c:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 #0001}
+.top{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.top img{height:54px}
+.top .sp{flex:1}
+.x0{background:var(--n);color:#fff;border:0;border-radius:99px;padding:10px 16px;font-weight:700;cursor:pointer;position:relative}
+.cartb b{background:var(--a);color:var(--n);border-radius:99px;padding:1px 7px;margin-left:6px;font-size:12px}
+.hero{background:linear-gradient(135deg,var(--n),#173d66);color:#fff}
+.hero .in{max-width:1180px;margin:auto;padding:34px 16px 30px}
+.hero h1{font-size:clamp(26px,5vw,42px);font-weight:800;line-height:1.1}
+.hero h1 span{color:var(--a)}
+.hero p{opacity:.85;margin-top:10px;font-weight:500;max-width:560px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tags span{background:#ffffff1a;border:1px solid #ffffff33;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.bar{max-width:1180px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.search{width:100%;border:1px solid #dcd8cf;background:#fff;border-radius:14px;padding:13px 16px;font-size:16px;outline:none}
+.search:focus{border-color:var(--n)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:1px solid #dcd8cf;background:#fff;border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;color:var(--t)}
+.cats button.on{background:var(--n);color:#fff;border-color:var(--n)}
+.grid{max-width:1180px;margin:auto;padding:0 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}}
+.card{background:var(--c);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px #0000000f;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.ph{aspect-ratio:1;background:#eceae4;position:relative;display:flex;align-items:center;justify-content:center;font-size:54px}
+.ph img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.3px}
+.b-new{background:var(--a);color:var(--n)}.b-dest{background:var(--n);color:#fff}
+.b-ago{background:#c0392b;color:#fff;left:auto;right:10px}
+.card.ago .ph img,.card.ago .ph .em{filter:grayscale(1);opacity:.55}
+.bd{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:.5px}
+.nm{font-weight:700;font-size:15px;line-height:1.25}
+.pr{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pr b{font-size:21px;font-weight:800;color:var(--n)}
+.pr small{color:var(--m);font-weight:600;font-size:12px}
+.cons{margin-top:6px;border:0;border-radius:12px;padding:10px;background:#25D366;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.card.ago .cons{background:#eee;color:var(--t)}
+.empty{grid-column:1/-1;text-align:center;color:var(--m);padding:40px 0}
+.ov{position:fixed;inset:0;background:#0009;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.ov{align-items:center}}
+.dlg{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:700px){.dlg{border-radius:20px}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#eceae4}
+.gal img,.gal .em{flex:none;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;font-size:90px}
+.dots{text-align:center;padding:8px 0 0;color:#bbb;font-size:12px;letter-spacing:3px}
+.dc{padding:16px 20px 22px;display:flex;flex-direction:column;gap:10px}
+.dc h2{font-size:21px;font-weight:800}
+.dc .desc{color:#3d4654;line-height:1.5;white-space:pre-line;font-weight:500;font-size:15px}
+.big{font-size:30px;font-weight:800;color:var(--n)}
+.row{display:flex;gap:10px}
+.btn{flex:1;border:0;border-radius:14px;padding:15px;font-weight:700;font-size:15px;cursor:pointer;text-align:center;text-decoration:none}
+.wa{background:#25D366;color:#fff}.add{background:var(--n);color:#fff}.gh{background:#eee;color:var(--t)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.x{position:sticky;top:10px;float:right;margin:10px 10px -46px 0;z-index:2;background:#fff;border:0;border-radius:99px;width:36px;height:36px;font-size:18px;cursor:pointer;box-shadow:0 1px 4px #0003}
+.ci{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.ci img,.ci .em{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#eceae4;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.ci .f{flex:1;font-weight:600;font-size:14px}
+.q{display:flex;align-items:center;gap:8px}.q button{width:30px;height:30px;border-radius:99px;border:1px solid #ddd;background:#fff;font-weight:700;cursor:pointer}
+footer{background:var(--n);color:#fff}
+footer .in{max-width:1180px;margin:auto;padding:28px 16px 40px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer h3{color:var(--a);font-size:14px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+footer p,footer a{color:#fffc;font-weight:500;font-size:14px;line-height:1.6;text-decoration:none}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;background:#25D366;color:#fff;border-radius:99px;padding:13px 18px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px #0003}
+.sk{background:linear-gradient(90deg,#eee,#f7f7f7,#eee);background-size:200%;animation:s 1.2s infinite;border-radius:16px;aspect-ratio:.72}
+@keyframes s{to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<header><div class="top"><img src="logo.png" alt="Muebles La Pascua"><div class="sp"></div></div></header>
+<section class="hero"><div class="in">
+<h1>Descansa mejor.<br><span>Despierta feliz.</span></h1>
+<p>Colchones, camas, muebles y más en Valle de la Pascua. Precios en dólares y bolívares.</p>
+<div class="tags"><span>💳 Disponible con Cashea</span><span>📍 Frente a Banesco</span><span>🚚 Consulta despacho</span></div>
+</div></section>
+<div class="bar"><input class="search" id="q" placeholder="Buscar colchón, cama, almohada…" autocomplete="off"><div class="cats" id="cats"></div></div>
+<main class="grid" id="g"></main>
+<footer><div class="in">
+<div><h3>Visítanos</h3><p>Av. Rómulo Gallegos, frente a Banesco<br>Valle de la Pascua, Guárico</p><p><a id="map" href="https://www.google.com/maps/search/?api=1&query=Muebles%20La%20Pascua%20Av.%20R%C3%B3mulo%20Gallegos%20Valle%20de%20la%20Pascua" target="_blank">📍 Ver en el mapa</a></p></div>
+<div><h3>Pagos</h3><p>Dólares, bolívares (tasa BCV del día) y Cashea.</p><p id="tasa"></p></div>
+<div><h3>Contacto</h3><p id="ct">Escríbenos por WhatsApp</p></div>
+</div></footer>
+<a class="fab" id="fab" target="_blank" style="display:none">💬 WhatsApp</a>
+<script>
+const SB='https://thtsdsjddnwzbtsdyzcx.supabase.co',K='sb_publishable_XIrB0pwkF3Vq-yGvzargeA_q6MG9yJi';
+const H={apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'};
+let P=[],T=0,CF={},cat='Todo',cart=JSON.parse(localStorage.getItem('mlp_t_cart')||'{}');
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=v=>'$'+Number(v).toLocaleString('es-VE',{maximumFractionDigits:0});
+const bs=v=>T?'Bs '+(v*T).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
+const wnum=()=>{let n=(CF.whatsapp||'').replace(/\D/g,'');if(n.startsWith('0'))n='58'+n.slice(1);return n};
+const wa=t=>wnum()?`https://wa.me/${wnum()}?text=${encodeURIComponent(t)}`:'';
+const img=(p,i=0)=>p.fotos&&p.fotos[i]?`<img src="${esc(p.fotos[i])}" alt="${esc(p.nombre)}" loading="lazy">`:`<div class="em">${esc(p.icono||'🛋️')}</div>`;
+async function rpc(f){const r=await fetch(`${SB}/rest/v1/rpc/${f}`,{method:'POST',headers:H,body:'{}'});if(!r.ok)throw new Error(await r.text());return r.json()}
+async function load(){
+  $('#g').innerHTML='<div class="sk"></div>'.repeat(8);
+  try{
+    const [p,t,c]=await Promise.all([rpc('tienda_catalogo'),rpc('tienda_tasa'),fetch(`${SB}/rest/v1/tienda_config?select=*`,{headers:H}).then(r=>r.json())]);
+    P=p.map(x=>({...x,nombre:x.nombre.trim()}));T=+t||0;CF=c[0]||{};
+  }catch(e){$('#g').innerHTML='<div class="empty">No pudimos cargar el catálogo. Intenta de nuevo en un momento.</div>';return}
+  if(T)$('#tasa').textContent='Tasa de hoy: Bs '+T.toLocaleString('es-VE',{minimumFractionDigits:2})+' por $';
+  if(wnum()){$('#fab').href=wa('Hola Muebles La Pascua, quisiera información 😊');$('#fab').style.display='';$('#ct').innerHTML=`<a href="${$('#fab').href}" target="_blank">💬 WhatsApp ${esc(CF.whatsapp)}</a>`+(CF.instagram?`<br><a href="https://instagram.com/${esc(CF.instagram.replace('@',''))}" target="_blank">📸 @${esc(CF.instagram.replace('@',''))}</a>`:'')}
+  const cs=['Todo',...new Set(P.map(x=>x.categoria))];
+  $('#cats').innerHTML=cs.map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;draw()};
+  draw();
+  const id=location.hash.slice(1);if(id)ver(id);
+}
+function draw(){
+  document.querySelectorAll('#cats button').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
+  const q=$('#q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const L=P.filter(p=>(cat==='Todo'||p.categoria===cat)&&(!q||(p.nombre+' '+p.categoria).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)))
+    .sort((a,b)=>(b.disponible-a.disponible)||(b.destacado-a.destacado));
+  $('#g').innerHTML=L.length?L.map(p=>`<article class="card${p.disponible?'':' ago'}" onclick="ver('${p.id}')"><div class="ph">${img(p)}${p.destacado?'<span class="badge b-dest">★ Destacado</span>':p.nuevo?'<span class="badge b-new">NUEVO</span>':''}${p.disponible?'':'<span class="badge b-ago">AGOTADO</span>'}</div><div class="bd"><div class="cat">${esc(p.categoria)}</div><div class="nm">${esc(p.nombre)}</div><div class="pr"><b>${usd(p.precio)}</b><small>${bs(p.precio)}</small></div><button class="cons" onclick="event.stopPropagation();consultar('${p.id}')">💬 Consultar</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
+}
+$('#q').oninput=draw;
+function ov(h){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dlg"><button class="x" onclick="cerrar()">✕</button>${h}</div>`;o.onclick=e=>{if(e.target===o)cerrar()};document.body.appendChild(o);document.body.style.overflow='hidden'}
+function cerrar(){document.querySelectorAll('.ov').forEach(o=>o.remove());document.body.style.overflow='';if(location.hash)history.replaceState(null,'',location.pathname)}
+function ver(id){
+  const p=P.find(x=>x.id===id);if(!p)return;cerrar();history.replaceState(null,'','#'+id);
+  const n=Math.max(1,p.fotos.length);
+  ov(`<div class="gal">${n>1?p.fotos.map((_,i)=>img(p,i)).join(''):img(p)}</div>${n>1?`<div class="dots">${'●'.repeat(n)}</div>`:''}
+  <div class="dc"><div class="cat">${esc(p.categoria)}</div><h2>${esc(p.nombre)}</h2>
+  <div><span class="big">${usd(p.precio)}</span> <small style="color:var(--m);font-weight:600">${bs(p.precio)}</small></div>
+  ${p.disponible?'<div style="color:#1e8e3e;font-weight:700">✓ Disponible</div>':'<div style="color:#c0392b;font-weight:700">Agotado por ahora</div>'}
+  ${p.descripcion?`<div class="desc">${esc(p.descripcion)}</div>`:''}
+  <div style="color:var(--m);font-size:13px;font-weight:600">💳 Puedes pagarlo con Cashea</div>
+  ${wnum()?`<a class="btn wa" target="_blank" href="${wa(`Hola Muebles La Pascua 👋 Quisiera consultar por: ${p.nombre} (${usd(p.precio)}). ${p.disponible?'':'¿Cuándo vuelve a llegar?'}\n${location.origin+location.pathname}#${p.id}`)}">💬 Consultar por WhatsApp</a>`:''}
+  <button class="btn gh" onclick="compartir('${p.id}')">↗ Compartir</button></div>`);
+}
+function compartir(id){const p=P.find(x=>x.id===id),u=location.origin+location.pathname+'#'+id,t=`${p.nombre} · ${usd(p.precio)} en Muebles La Pascua`;if(navigator.share)navigator.share({title:t,text:t,url:u}).catch(()=>{});else{navigator.clipboard.writeText(t+' '+u);alert('Enlace copiado')}}
+function consultar(id){const p=P.find(x=>x.id===id);const u=wa(`Hola Muebles La Pascua 👋 Quisiera consultar por: ${p.nombre} (${usd(p.precio)}).${p.disponible?'':' ¿Cuándo vuelve a llegar?'}\n${location.origin+location.pathname}#${p.id}`);if(u)window.open(u,'_blank');else ver(id)}
+load();
+</script>
+</body>
+</html>
