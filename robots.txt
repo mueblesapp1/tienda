@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /publicar.html
+
+Sitemap: https://muebleslapascua.com/sitemap.xml
