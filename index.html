@@ -139,7 +139,7 @@ function draw(){
   const q=$('#q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const L=P.filter(p=>(cat==='Todo'||p.categoria===cat)&&(!q||(p.nombre+' '+p.categoria).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)))
     .sort((a,b)=>(b.disponible-a.disponible)||(b.destacado-a.destacado));
-  $('#g').innerHTML=L.length?L.map(p=>`<article class="card${p.disponible?'':' ago'}" onclick="ver('${p.id}')"><div class="ph">${img(p)}${p.destacado?'<span class="badge b-dest">★ Destacado</span>':p.nuevo?'<span class="badge b-new">NUEVO</span>':''}${p.disponible?'':'<span class="badge b-ago">AGOTADO</span>'}</div><div class="bd"><div class="cat">${esc(p.categoria)}</div><div class="nm">${esc(p.nombre)}</div><div class="pr"><b style="font-size:16px">Consultar precio</b><span class="ck">✓ Aceptamos Cashea</span></div><button class="cons" onclick="event.stopPropagation();consultar('${p.id}')">💬 Consultar</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
+  $('#g').innerHTML=L.length?L.map(p=>`<article class="card${p.disponible?'':' ago'}" onclick="ver('${p.id}')"><div class="ph">${img(p)}${p.destacado?'<span class="badge b-dest">★ Destacado</span>':p.nuevo?'<span class="badge b-new">NUEVO</span>':''}${p.disponible?'':'<span class="badge b-ago">AGOTADO</span>'}</div><div class="bd"><div class="cat">${esc(p.categoria)}</div><div class="nm">${esc(p.nombre)}</div><div class="pr"><b style="font-size:16px">Consultar precio</b></div><button class="cons" onclick="event.stopPropagation();consultar('${p.id}')">💬 Consultar</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
 }
 $('#q').oninput=draw;
 function ov(h){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dlg"><button class="x" onclick="cerrar()">✕</button>${h}</div>`;o.onclick=e=>{if(e.target===o)cerrar()};document.body.appendChild(o);document.body.style.overflow='hidden'}
@@ -149,7 +149,7 @@ function ver(id){
   const n=Math.max(1,p.fotos.length);
   ov(`<div class="gal">${n>1?p.fotos.map((_,i)=>img(p,i)).join(''):img(p)}</div>${n>1?`<div class="dots">${'●'.repeat(n)}</div>`:''}
   <div class="dc"><div class="cat">${esc(p.categoria)}</div><h2>${esc(p.nombre)}</h2>
-  <div><div style="font-size:20px;font-weight:800;color:var(--n)">Consultar precio</div><div style="color:var(--m);font-size:13px;margin-top:4px">Escríbenos por WhatsApp y te damos el precio y las facilidades de pago al momento. </div><div style="margin-top:6px;font-weight:800;color:#7b2cbf">✓ Aceptamos Cashea</div></div>
+  <div><div style="font-size:20px;font-weight:800;color:var(--n)">Consultar precio</div><div style="color:var(--m);font-size:13px;margin-top:4px">Escríbenos por WhatsApp y te damos el precio y las facilidades de pago al momento. También con Cashea.</div></div>
   ${p.disponible?'<div style="color:#1e8e3e;font-weight:700">✓ Disponible</div>':'<div style="color:#c0392b;font-weight:700">Agotado por ahora</div>'}
   ${p.descripcion?`<div class="desc">${esc(p.descripcion)}</div>`:''}
   <div style="color:var(--m);font-size:13px;font-weight:600">💳 Puedes pagarlo con Cashea</div>
