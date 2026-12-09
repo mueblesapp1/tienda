@@ -139,7 +139,7 @@ function draw(){
   const q=$('#q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const L=P.filter(p=>(cat==='Todo'||p.categoria===cat)&&(!q||(p.nombre+' '+p.categoria).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)))
     .sort((a,b)=>(b.disponible-a.disponible)||(b.destacado-a.destacado));
-  $('#g').innerHTML=L.length?L.map(p=>`<article class="card${p.disponible?'':' ago'}" onclick="ver('${p.id}')"><div class="ph">${img(p)}${p.destacado?'<span class="badge b-dest">★ Destacado</span>':p.nuevo?'<span class="badge b-new">NUEVO</span>':''}${p.disponible?'':'<span class="badge b-ago">AGOTADO</span>'}</div><div class="bd"><div class="cat">${esc(p.categoria)}</div><div class="nm">${esc(p.nombre)}</div><div class="pr"><span class="ck">Inicial con Cashea</span><b>${usd(ini(p.precio))}</b><small>${bs(ini(p.precio))}</small></div><button class="cons" onclick="event.stopPropagation();consultar('${p.id}')">💬 Consultar</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
+  $('#g').innerHTML=L.length?L.map(p=>`<article class="card${p.disponible?'':' ago'}" onclick="ver('${p.id}')"><div class="ph">${img(p)}${p.destacado?'<span class="badge b-dest">★ Destacado</span>':p.nuevo?'<span class="badge b-new">NUEVO</span>':''}${p.disponible?'':'<span class="badge b-ago">AGOTADO</span>'}</div><div class="bd"><div class="cat">${esc(p.categoria)}</div><div class="nm">${esc(p.nombre)}</div><div class="pr"><b style="font-size:16px">Precio por WhatsApp</b></div><button class="cons" onclick="event.stopPropagation();consultar('${p.id}')">💬 Consultar</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
 }
 $('#q').oninput=draw;
 function ov(h){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dlg"><button class="x" onclick="cerrar()">✕</button>${h}</div>`;o.onclick=e=>{if(e.target===o)cerrar()};document.body.appendChild(o);document.body.style.overflow='hidden'}
@@ -149,15 +149,15 @@ function ver(id){
   const n=Math.max(1,p.fotos.length);
   ov(`<div class="gal">${n>1?p.fotos.map((_,i)=>img(p,i)).join(''):img(p)}</div>${n>1?`<div class="dots">${'●'.repeat(n)}</div>`:''}
   <div class="dc"><div class="cat">${esc(p.categoria)}</div><h2>${esc(p.nombre)}</h2>
-  <div><div style="font-size:12px;font-weight:700;color:#7b2cbf;text-transform:uppercase">Llévatelo con Cashea · Inicial</div><span class="big">${usd(ini(p.precio))}</span> <small style="color:var(--m);font-weight:600">${bs(ini(p.precio))}</small><div style="color:var(--m);font-size:13px;margin-top:4px">Escríbenos y te damos el precio y las cuotas al momento.</div></div>
+  <div><div style="font-size:20px;font-weight:800;color:var(--n)">Consulta el precio</div><div style="color:var(--m);font-size:13px;margin-top:4px">Escríbenos por WhatsApp y te damos el precio y las facilidades de pago al momento. También con Cashea.</div></div>
   ${p.disponible?'<div style="color:#1e8e3e;font-weight:700">✓ Disponible</div>':'<div style="color:#c0392b;font-weight:700">Agotado por ahora</div>'}
   ${p.descripcion?`<div class="desc">${esc(p.descripcion)}</div>`:''}
   <div style="color:var(--m);font-size:13px;font-weight:600">💳 Puedes pagarlo con Cashea</div>
-  ${wnum()?`<a class="btn wa" target="_blank" href="${wa(`Hola Muebles La Pascua 👋 Quisiera saber el precio de: ${p.nombre} (inicial Cashea ${usd(ini(p.precio))}). ${p.disponible?'':'¿Cuándo vuelve a llegar?'}\n${location.origin+location.pathname}#${p.id}`)}">💬 Consultar por WhatsApp</a>`:''}
+  ${wnum()?`<a class="btn wa" target="_blank" href="${wa(`Hola Muebles La Pascua 👋 Quisiera saber el precio de: ${p.nombre}. ${p.disponible?'':'¿Cuándo vuelve a llegar?'}\n${location.origin+location.pathname}#${p.id}`)}">💬 Consultar por WhatsApp</a>`:''}
   <button class="btn gh" onclick="compartir('${p.id}')">↗ Compartir</button></div>`);
 }
-function compartir(id){const p=P.find(x=>x.id===id),u=location.origin+location.pathname+'#'+id,t=`${p.nombre} · inicial ${usd(ini(p.precio))} con Cashea en Muebles La Pascua`;if(navigator.share)navigator.share({title:t,text:t,url:u}).catch(()=>{});else{navigator.clipboard.writeText(t+' '+u);alert('Enlace copiado')}}
-function consultar(id){const p=P.find(x=>x.id===id);const u=wa(`Hola Muebles La Pascua 👋 Quisiera saber el precio de: ${p.nombre} (inicial Cashea ${usd(ini(p.precio))}).${p.disponible?'':' ¿Cuándo vuelve a llegar?'}\n${location.origin+location.pathname}#${p.id}`);if(u)window.open(u,'_blank');else ver(id)}
+function compartir(id){const p=P.find(x=>x.id===id),u=location.origin+location.pathname+'#'+id,t=`${p.nombre} en Muebles La Pascua`;if(navigator.share)navigator.share({title:t,text:t,url:u}).catch(()=>{});else{navigator.clipboard.writeText(t+' '+u);alert('Enlace copiado')}}
+function consultar(id){const p=P.find(x=>x.id===id);const u=wa(`Hola Muebles La Pascua 👋 Quisiera saber el precio de: ${p.nombre}.${p.disponible?'':' ¿Cuándo vuelve a llegar?'}\n${location.origin+location.pathname}#${p.id}`);if(u)window.open(u,'_blank');else ver(id)}
 load();
 </script>
 </body>
