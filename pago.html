@@ -1,0 +1,66 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pago Móvil · Muebles La Pascua</title><meta name="robots" content="noindex">
+<meta property="og:title" content="Datos de Pago Móvil · Muebles La Pascua"><meta property="og:description" content="Toca cada dato para copiarlo y pégalo en tu banco.">
+<meta property="og:image" content="https://muebleslapascua.com/logo.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Montserrat,system-ui,sans-serif;background:#F4F2EE;color:#0F2A47;min-height:100vh}
+.top{background:#fff;border-bottom:5px solid #F29F05;text-align:center;padding:16px}.top img{height:58px}
+main{max-width:480px;margin:0 auto;padding:22px 16px 40px}
+.ey{text-align:center;font-size:11px;letter-spacing:4px;font-weight:700;color:#F29F05}
+h1{text-align:center;font-size:30px;font-weight:900;margin-top:6px}h1 em{font-style:normal;color:#F29F05}
+.sub{text-align:center;color:#5b6b7c;font-size:14px;font-weight:600;margin-top:6px}
+.monto{display:none;margin-top:18px;background:#0F2A47;color:#fff;border-radius:16px;padding:14px 18px;align-items:center;justify-content:space-between}
+.monto span{font-size:12px;letter-spacing:2px;color:#F29F05;font-weight:700}.monto b{font-size:24px;font-weight:900;white-space:nowrap;display:inline-block;margin-top:2px}
+.tabs{display:flex;gap:10px;margin-top:20px}
+.tab{flex:1;background:#fff;border:2px solid #e3e6ea;border-radius:14px;padding:10px 6px;display:flex;align-items:center;justify-content:center;height:62px;cursor:pointer}
+.tab img{max-height:32px;max-width:100%}.tab.on{border-color:#0F2A47;box-shadow:0 4px 14px rgba(15,42,71,.15)}
+.cd{background:#fff;border-radius:0 0 20px 20px;margin-top:16px;box-shadow:0 8px 24px rgba(15,42,71,.08);overflow:hidden}
+.strip{height:7px}
+.it{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #eef0f3;gap:10px}
+.it:last-child{border:0}.lb{font-size:12px;color:#8a96a3;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.vl{font-size:21px;font-weight:800;margin-top:2px}
+.cp{flex:none;background:#F29F05;color:#0F2A47;border:0;border-radius:12px;font:800 14px Montserrat,sans-serif;padding:12px 16px;min-width:96px;cursor:pointer}
+.cp.ok{background:#1e8e4e;color:#fff}
+.all{width:100%;margin-top:14px;background:#0F2A47;color:#fff;border:0;border-radius:14px;padding:16px;font:800 16px Montserrat,sans-serif;cursor:pointer}
+.wa{display:block;text-align:center;margin-top:12px;background:#25D366;color:#fff;text-decoration:none;border-radius:14px;padding:16px;font-weight:800;font-size:16px}
+.note{text-align:center;font-size:12.5px;color:#7b8794;margin-top:18px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);background:#0F2A47;color:#fff;padding:12px 20px;border-radius:30px;font-weight:700;font-size:14px;transition:.25s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;font-size:12px;color:#8a96a3;padding-bottom:30px}footer a{color:#0F2A47;font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="top"><a href="/"><img src="/logo.png" alt="Muebles La Pascua"></a></div>
+<main>
+<div class="ey">DATOS PARA PAGAR</div><h1>Paga con <em>Pago Móvil</em></h1>
+<div class="sub">Toca <b>Copiar</b> y pega cada dato en tu banco</div>
+<div class="monto" id="monto"><div><span>MONTO A PAGAR</span><br><b id="mv"></b></div><button class="cp" data-k="monto">Copiar</button></div>
+<div class="tabs"><div class="tab on" data-b="0"><img src="pm-banesco.png" alt="Banesco"></div><div class="tab" data-b="1"><img src="pm-bdv.png" alt="Banco de Venezuela"></div></div>
+<div class="strip" id="strip"></div>
+<div class="cd" style="margin-top:0">
+<div class="it"><div><div class="lb">Banco</div><div class="vl" id="bn"></div></div><button class="cp" data-k="banco">Copiar</button></div>
+<div class="it"><div><div class="lb">Teléfono</div><div class="vl">0414-297.89.38</div></div><button class="cp" data-k="tel">Copiar</button></div>
+<div class="it"><div><div class="lb">RIF</div><div class="vl">J-29858921-3</div></div><button class="cp" data-k="rif">Copiar</button></div>
+</div>
+<button class="all" id="all">📋 Copiar todos los datos</button>
+<a class="wa" id="wa" href="#">💬 Ya pagué · Enviar comprobante</a>
+<div class="note">En el RIF, elige tipo <b>J</b> en tu banco y pega el número.<br>Paga desde cualquier banco a Banesco o Banco de Venezuela.</div>
+</main>
+<footer>Muebles La Pascua · Av. Rómulo Gallegos, frente a Banesco<br><a href="/">muebleslapascua.com</a></footer>
+<div class="toast" id="toast">✓ Copiado</div>
+<script>
+const B=[{n:'Banesco',c:'0134',s:'linear-gradient(90deg,#007A53 33%,#003B71 33% 66%,#E31D1A 66%)'},{n:'Banco de Venezuela',c:'0102',s:'linear-gradient(90deg,#F9C900 33%,#0069B4 33% 66%,#D4113F 66%)'}];
+let b=0;const q=new URLSearchParams(location.search);const m=(q.get('monto')||'').replace(/[^\d.,]/g,'');
+if(q.get('banco')==='0102'||q.get('banco')==='bdv')b=1;
+if(m){document.getElementById('monto').style.display='flex';document.getElementById('mv').textContent='Bs '+m}
+function V(){return{banco:B[b].c,tel:'04142978938',rif:'298589213',monto:m}}
+function draw(){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',+t.dataset.b===b));document.getElementById('bn').textContent=B[b].c+' · '+B[b].n;document.getElementById('strip').style.background=B[b].s;
+document.getElementById('wa').href='https://wa.me/584143920812?text='+encodeURIComponent('Hola, ya hice el Pago Móvil a '+B[b].n+(m?' por Bs '+m:'')+'. Aquí va el comprobante:')}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{b=+t.dataset.b;draw()});
+let tt;function toast(x){const e=document.getElementById('toast');e.textContent=x;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1500)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}}
+document.querySelectorAll('.cp').forEach(x=>x.onclick=async()=>{await copy(V()[x.dataset.k]);x.textContent='✓ Listo';x.classList.add('ok');toast('✓ Copiado: '+V()[x.dataset.k]);setTimeout(()=>{x.textContent='Copiar';x.classList.remove('ok')},1800)});
+document.getElementById('all').onclick=async()=>{const v=V();await copy('Pago Móvil\nBanco: '+B[b].c+' '+B[b].n+'\nTeléfono: '+v.tel+'\nRIF: J-'+'29858921-3'+(m?'\nMonto: Bs '+m:''));toast('✓ Datos copiados')};
+draw();
+</script></body></html>
