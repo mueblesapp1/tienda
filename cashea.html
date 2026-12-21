@@ -1,0 +1,96 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Club Cashea Navidad · Muebles La Pascua</title>
+<meta name="description" content="Raspa y descubre cuántas cuotas te tocan con Cashea en Muebles La Pascua. Del 15 al 24 de diciembre.">
+<meta property="og:title" content="🎄 Raspa y descubre tus cuotas Cashea">
+<meta property="og:description" content="Hasta 12 cuotas en Muebles La Pascua. ¡Solo hasta el 24 de diciembre!">
+<meta property="og:image" content="https://muebleslapascua.com/cn-og.jpg">
+<meta name="robots" content="noindex"><link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFED00;--k:#111;--n:#0F2A47;--a:#F29F05}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--y);color:var(--k);min-height:100vh;overflow-x:hidden}
+.w{max-width:480px;margin:auto;padding:18px 18px 30px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}.top .l{height:46px;background:#fff;border-radius:12px;padding:5px 9px}.top .c{height:30px}
+.ey{margin-top:22px;font-size:12px;font-weight:800;letter-spacing:2.5px}
+h1{font-size:38px;font-weight:900;line-height:1;letter-spacing:-1px;margin-top:6px}h1 em{font-style:normal;background:var(--k);color:var(--y);padding:0 8px;border-radius:8px}
+.cd{margin-top:18px;background:var(--k);color:#fff;border-radius:22px;padding:14px 14px 16px;text-align:center;position:relative;overflow:hidden}
+.cd .t{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--y)}
+.tiles{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.tl{flex:1;max-width:84px}.tl b{display:block;background:#222;border-radius:12px;font-size:36px;font-weight:900;padding:8px 0;color:#fff;box-shadow:inset 0 -18px 0 #1a1a1a}
+.tl span{display:block;font-size:10px;font-weight:700;margin-top:5px;letter-spacing:1px;color:#bbb}
+.urg{display:inline-block;margin-top:12px;background:#E5322D;color:#fff;font-weight:900;font-size:13px;padding:6px 12px;border-radius:30px;animation:p 1.2s infinite}
+@keyframes p{50%{transform:scale(1.06)}}
+.card{margin-top:18px;background:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.card h2{font-size:20px;font-weight:900}.card p.s{font-size:13px;font-weight:600;color:#555;margin-top:4px}
+.lv{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+.lv button{font:inherit;font-weight:900;font-size:20px;border:2.5px solid var(--k);background:#fff;border-radius:12px;padding:10px 0;cursor:pointer}
+.lv button small{display:block;font-size:9px;font-weight:700;letter-spacing:.5px}
+.lv button.on{background:var(--k);color:var(--y)}
+.sc{position:relative;margin-top:16px;height:190px;border-radius:18px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.res{position:absolute;inset:0;background:linear-gradient(135deg,var(--y),#FFD400);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.res .n{font-size:84px;font-weight:900;line-height:.9;letter-spacing:-3px}.res .n small{font-size:24px;letter-spacing:0;margin-left:4px}
+.res .d{margin-top:8px;font-weight:800;font-size:14px;background:var(--k);color:#fff;padding:6px 12px;border-radius:30px}
+.res .i{margin-top:6px;font-weight:700;font-size:12px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
+.hint{text-align:center;font-size:12px;font-weight:700;color:#777;margin-top:8px}
+.wa{display:block;margin-top:14px;background:#25D366;color:#fff;text-align:center;text-decoration:none;font-weight:900;font-size:16px;padding:15px;border-radius:40px;opacity:.35;pointer-events:none;transition:.3s}
+.wa.ok{opacity:1;pointer-events:auto;box-shadow:0 6px 16px rgba(37,211,102,.45)}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.ph div{aspect-ratio:3/4;border-radius:14px;background:center/cover;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.tb{margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.tb div{background:#fff;border:2px solid var(--k);border-radius:14px;padding:10px 4px}.tb b{font-size:26px;font-weight:900;display:block}.tb span{font-size:11px;font-weight:700;display:block;line-height:1.25}
+.lg{font-size:11px;font-weight:600;text-align:center;margin-top:14px;color:#333}
+.ft{margin-top:18px;background:var(--n);color:#fff;border-radius:20px;padding:16px;text-align:center}.ft b{color:var(--a);font-size:18px;font-weight:900;display:block}.ft span{font-size:12px;font-weight:600}
+.snow{position:fixed;top:-10px;color:#fff;pointer-events:none;animation:f linear forwards;opacity:.9;z-index:0}@keyframes f{to{transform:translateY(105vh) rotate(360deg)}}
+.w>*{position:relative;z-index:1}
+.conf{position:fixed;width:9px;height:14px;top:40%;left:50%;z-index:9;pointer-events:none;animation:c 1.4s ease-out forwards}@keyframes c{to{transform:translate(var(--x),var(--y2)) rotate(720deg);opacity:0}}
+</style></head><body><div class="w">
+<div class="top"><img class="l" src="logo.png" alt="Muebles La Pascua"><img class="c" src="cn-cashea.png" alt="Cashea"></div>
+<div class="ey">CLUB CASHEA NAVIDAD · 15 AL 24 DIC</div>
+<h1>Raspa y descubre<br>tus <em>cuotas</em> 🎁</h1>
+<div class="cd"><div class="t" id="ct">⏳ LA PROMO TERMINA EN</div>
+<div class="tiles" id="tiles"><div class="tl"><b id="dd">0</b><span>DÍAS</span></div><div class="tl"><b id="hh">00</b><span>HORAS</span></div><div class="tl"><b id="mm">00</b><span>MIN</span></div><div class="tl"><b id="ss">00</b><span>SEG</span></div></div>
+<div class="urg" id="urg">🔥 ¡ÚLTIMOS DÍAS!</div></div>
+<div class="card"><h2>1. Elige tu nivel Cashea</h2><p class="s">Lo ves en tu app Cashea.</p>
+<div class="lv" id="lv"></div>
+<h2 style="margin-top:18px">2. Raspa la tarjeta 👇</h2>
+<div class="sc"><div class="res"><div class="n" id="rn">6<small>cuotas</small></div><div class="d" id="rd">Compras desde $100</div><div class="i" id="ri">Todos los niveles · inicial desde 50%</div></div><canvas id="cv"></canvas></div>
+<div class="hint" id="hint">Primero elige tu nivel</div>
+<a class="wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/584143920812">💬 ¡Lo quiero! Ir a WhatsApp</a></div>
+<div class="ph"><div style="background-image:url(cn-cama.jpg)"></div><div style="background-image:url(cn-comedor.jpg)"></div><div style="background-image:url(cn-sala.jpg)"></div></div>
+<div class="tb"><div><b>6</b><span>cuotas<br>Todos los niveles<br>desde $100</span></div><div><b>9</b><span>cuotas<br>Niveles 5 y 6<br>desde $450</span></div><div><b>12</b><span>cuotas<br>Nivel 6<br>desde $600</span></div></div>
+<p class="lg">Muebles, colchones y electrodomésticos · Montos en $ a tasa BCV · Sujeto a aprobación de Cashea</p>
+<div class="ft"><b>WhatsApp 0414-3920812</b><span>Av. Rómulo Gallegos, frente a Banesco · Valle de la Pascua</span><br><span>muebleslapascua.com</span></div>
+</div>
+<script>
+const END=new Date('2026-12-24T23:59:59-04:00');
+const $=i=>document.getElementById(i),p=n=>String(n).padStart(2,'0');
+function tick(){let s=Math.max(0,Math.floor((END-new Date())/1000));
+ if(!s){$('ct').textContent='LA PROMO TERMINÓ';$('tiles').style.display='none';$('urg').textContent='¡Gracias por participar! Pronto más promos';return}
+ $('dd').textContent=Math.floor(s/86400);$('hh').textContent=p(Math.floor(s%86400/3600));$('mm').textContent=p(Math.floor(s%3600/60));$('ss').textContent=p(s%60);
+ $('urg').textContent=s<86400?'🔥 ¡ÚLTIMO DÍA!':'🔥 ¡ÚLTIMOS DÍAS!'}
+tick();setInterval(tick,1000);
+const L={1:[6,100],2:[6,100],3:[6,100],4:[6,100],5:[9,450],6:[12,600]};let nv=0,done=false;
+$('lv').innerHTML=[1,2,3,4,5,6].map(n=>`<button data-n="${n}"><small>NIVEL</small>${n}</button>`).join('');
+const cv=$('cv'),cx=cv.getContext('2d');
+function cover(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cv.style.opacity=1;
+ const g=cx.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#9aa3ad');g.addColorStop(.5,'#d9dee3');g.addColorStop(1,'#8e98a3');cx.globalCompositeOperation='source-over';cx.fillStyle=g;cx.fillRect(0,0,r.width,r.height);
+ cx.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<60;i++)cx.fillText('★',Math.random()*r.width,Math.random()*r.height);
+ cx.fillStyle='#111';cx.font='900 22px Montserrat';cx.textAlign='center';cx.fillText(nv?'🪙 RASPA AQUÍ':'ELIGE TU NIVEL',r.width/2,r.height/2+4);
+ cx.font='700 13px Montserrat';cx.fillText(nv?'Nivel '+nv+' · descubre tus cuotas':'arriba ☝️',r.width/2,r.height/2+28);done=false}
+document.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lv button').forEach(x=>x.classList.remove('on'));b.classList.add('on');nv=+b.dataset.n;
+ const [c,m]=L[nv];$('rn').innerHTML=c+'<small>cuotas</small>';$('rd').textContent='Compras desde $'+m;$('ri').textContent=nv==6?'¡El máximo de la promo! 🏆':nv==5?'Niveles 5 y 6':'Todos los niveles · inicial desde 50%';
+ $('hint').textContent='Raspa con el dedo 👆';$('wa').classList.remove('ok');cover();
+ $('wa').href='https://wa.me/584143920812?text='+encodeURIComponent('Hola Muebles La Pascua 👋 Soy nivel '+nv+' de Cashea y quiero aprovechar mis '+c+' cuotas del Club Cashea Navidad.')});
+let down=false;
+function scr(e){if(!down||!nv||done)return;const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(t.clientX-r.left,t.clientY-r.top,26,0,7);cx.fill();e.preventDefault();check()}
+let k=0;function check(){if(++k%8)return;const d=cx.getImageData(0,0,cv.width,cv.height).data;let c=0;for(let i=3;i<d.length;i+=64)if(!d[i])c++;if(c/(d.length/64)>.45)reveal()}
+function reveal(){done=true;cv.style.opacity=0;$('wa').classList.add('ok');$('hint').textContent='🎉 ¡Felicidades! Escríbenos antes del 24';
+ const cs=['#FFED00','#111','#F29F05','#25D366','#E5322D'];for(let i=0;i<60;i++){const s=document.createElement('i');s.className='conf';s.style.background=cs[i%5];s.style.setProperty('--x',(Math.random()*500-250)+'px');s.style.setProperty('--y2',(Math.random()*500-150)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1500)}
+ navigator.vibrate&&navigator.vibrate(80)}
+['mousedown','touchstart'].forEach(v=>cv.addEventListener(v,e=>{down=true;scr(e)},{passive:false}));
+cv.addEventListener('touchmove',scr,{passive:false});cv.addEventListener('mousemove',scr);
+['mouseup','touchend','touchcancel'].forEach(v=>addEventListener(v,()=>down=false));
+document.fonts.ready.then(cover);addEventListener('resize',()=>{if(!done)cover()});
+setInterval(()=>{const s=document.createElement('div');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),10000)},500);
+</script></body></html>
