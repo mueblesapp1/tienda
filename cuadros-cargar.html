@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cargar Cuadros · Muebles La Pascua</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F2A47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cuadros MLP">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="cuadros-app.webmanifest">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--n:#0F2A47;--a:#F29F05;--bg:#F3F2EE;--m:#6b7482}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:#1b2533;padding-bottom:40px}
+button,input{font:inherit}
+header{background:var(--n);color:#fff;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header b{flex:1;font-size:17px}header a,header button{color:#fff;background:#ffffff22;border:0;border-radius:99px;padding:7px 12px;font-size:13px;text-decoration:none}
+.w{max-width:900px;margin:auto;padding:14px}
+.box{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.in{width:100%;border:1px solid #ddd;border-radius:10px;padding:12px;font-size:16px;background:#fff}
+label{font-size:13px;font-weight:600;color:var(--m);display:block;margin:10px 0 4px}
+.btn{border:0;border-radius:14px;padding:15px 16px;font-weight:800;cursor:pointer;background:var(--n);color:#fff;width:100%;font-size:16px}
+.btn.gh{background:#e9e9e6;color:#1b2533}.btn.am{background:var(--a);color:var(--n)}.btn.rd{background:#fde8e6;color:#c0392b}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big .btn{padding:22px 10px;font-size:17px;display:flex;flex-direction:column;align-items:center;gap:6px}.big .btn span{font-size:30px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chips button{border:1px solid #ddd;background:#fff;border-radius:99px;padding:8px 13px;font-size:14px;font-weight:600}
+.chips button.on{background:var(--n);color:#fff;border-color:var(--n)}
+.st{display:flex;gap:8px;margin-bottom:12px}.st div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center}.st b{display:block;font-size:22px;color:var(--n)}.st small{font-size:11px;color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.c{background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;position:relative}
+.c img{width:100%;height:130px;object-fit:cover;display:block;background:#eee}
+.c div{padding:7px 9px;font-size:13px;display:flex;justify-content:space-between}.c b{color:var(--n)}.c small{color:var(--m)}
+.c .v{position:absolute;top:6px;left:6px;background:#c0392b;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:3px 8px}
+.ov{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.dlg{background:var(--bg);width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.dlg img{width:100%;max-height:52vh;object-fit:contain;background:#222;border-radius:12px}
+.code{font-size:44px;font-weight:900;color:var(--n);text-align:center;letter-spacing:2px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#1b2533;color:#fff;padding:10px 16px;border-radius:99px;z-index:40;font-size:14px}
+.ok{position:fixed;inset:0;z-index:30;background:#0F2A47f2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.ok .k{font-size:84px;font-weight:900;color:var(--a);letter-spacing:3px;line-height:1}
+.ok p{opacity:.85;margin:14px 0 22px;font-size:17px;max-width:320px}
+.prog{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:700;color:var(--n);display:none}
+.err{color:#c0392b;font-size:14px;margin-top:8px}
+.row{display:flex;gap:8px;margin-top:10px}.row .btn{flex:1}
+</style>
+</head>
+<body>
+<header><b>🖼️ Cargar cuadros</b><a href="cuadros.html" target="_blank">Ver galería</a><button id="out" style="display:none">Salir</button></header>
+<div class="w" id="app"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="gal" accept="image/*" multiple hidden>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const sb = createClient('https://thtsdsjddnwzbtsdyzcx.supabase.co', 'sb_publishable_XIrB0pwkF3Vq-yGvzargeA_q6MG9yJi', { auth: { storageKey: 'mlp-tienda-auth' } });
+const $ = s => document.querySelector(s), A = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); };
+const cod = n => 'C-' + String(n).padStart(3, '0');
+const TEMAS_BASE = ['Religiosos', 'Paisajes', 'Animales', 'Abstractos', 'Étnicos', 'Flores', 'Ciudades', 'Infantiles', 'Frases', 'Otros'];
+let C = [], tema = localStorage.getItem('cq-tema') || 'Paisajes', ver = 'disp', ft = 'todos';
+
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return login();
+  const { data: ok } = await sb.rpc('puede_publicar');
+  if (!ok) { A.innerHTML = `<div class="box">Tu usuario no tiene permiso. Solo el dueño o un administrador.</div>`; $('#out').style.display = ''; return; }
+  $('#out').style.display = ''; await cargar();
+}
+$('#out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+function login() {
+  A.innerHTML = `<div class="box"><h3 style="margin-bottom:6px">Entrar</h3><p style="color:var(--m);font-size:14px">Usa el mismo usuario y clave de la app de Muebles La Pascua.</p>
+  <label>Correo</label><input class="in" id="em" type="email" autocomplete="username">
+  <label>Clave</label><input class="in" id="pw" type="password" autocomplete="current-password">
+  <div style="height:14px"></div><button class="btn" id="go">Entrar</button><div class="err" id="er"></div></div>`;
+  $('#go').onclick = async () => {
+    const { error } = await sb.auth.signInWithPassword({ email: $('#em').value.trim(), password: $('#pw').value });
+    if (error) return $('#er').textContent = 'Correo o clave incorrectos';
+    boot();
+  };
+}
+async function cargar() {
+  const { data, error } = await sb.from('cuadros').select('*').order('codigo', { ascending: false });
+  if (error) { A.innerHTML = `<div class="box err">${esc(error.message)}</div>`; return; }
+  C = data; pinta();
+}
+const temas = () => [...new Set([...TEMAS_BASE, ...C.map(c => c.tema)])];
+function pinta() {
+  const disp = C.filter(c => !c.vendido);
+  const L = C.filter(c => (ver === 'disp' ? !c.vendido : c.vendido) && (ft === 'todos' || c.tema === ft));
+  A.innerHTML = `<div class="st"><div><b>${disp.length}</b><small>en galería</small></div><div><b>${disp.filter(c => c.orientacion === 'H').length}</b><small>horizontales</small></div><div><b>${disp.filter(c => c.orientacion === 'V').length}</b><small>verticales</small></div><div><b style="color:#c0392b">${C.length - disp.length}</b><small>vendidos</small></div></div>
+  <div class="box"><b>Tema de los próximos cuadros</b>
+   <div class="chips" id="tm">${temas().map(t => `<button data-t="${esc(t)}" class="${t === tema ? 'on' : ''}">${esc(t)}</button>`).join('')}<button data-t="+">＋ Otro</button></div>
+   <div class="big"><button class="btn am" id="bc"><span>📷</span>Tomar foto</button><button class="btn" id="bg"><span>🖼️</span>Elegir varias</button></div>
+   <p style="color:var(--m);font-size:12.5px;margin-top:10px">Tómala de frente, con buena luz y, si se puede, sin el plástico. Cada cuadro recibe su código: escríbelo en la etiqueta del cuadro.</p></div>
+  <div class="prog" id="pg"></div>
+  <div class="chips"><button data-v="disp" class="${ver === 'disp' ? 'on' : ''}">En galería</button><button data-v="vend" class="${ver === 'vend' ? 'on' : ''}">Vendidos</button><span style="width:10px"></span>${['todos', ...temas().filter(t => C.some(c => c.tema === t))].map(t => `<button data-f="${esc(t)}" class="${t === ft ? 'on' : ''}">${t === 'todos' ? 'Todos los temas' : esc(t)}</button>`).join('')}</div>
+  <div class="grid" id="gr">${L.map(c => `<div class="c" data-id="${c.id}">${c.vendido ? '<span class="v">VENDIDO</span>' : ''}<img loading="lazy" src="${esc(c.foto)}"><div><b>${cod(c.codigo)}</b><small>${esc(c.tema)} · ${c.orientacion === 'V' ? '▯' : '▭'}</small></div></div>`).join('') || `<div class="box" style="grid-column:1/-1;text-align:center;color:var(--m)">${ver === 'disp' ? 'Aún no hay cuadros. Toca «Tomar foto» para cargar el primero.' : 'Ningún cuadro vendido.'}</div>`}</div>`;
+  $('#tm').onclick = e => { const b = e.target.closest('button'); if (!b) return; let t = b.dataset.t;
+    if (t === '+') { t = (prompt('Nombre del tema nuevo') || '').trim(); if (!t) return; t = t[0].toUpperCase() + t.slice(1); TEMAS_BASE.push(t); }
+    tema = t; localStorage.setItem('cq-tema', t); pinta(); };
+  A.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { ver = b.dataset.v; pinta(); });
+  A.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { ft = b.dataset.f; pinta(); });
+  $('#bc').onclick = () => $('#cam').click(); $('#bg').onclick = () => $('#gal').click();
+  $('#gr').onclick = e => { const d = e.target.closest('.c'); if (d) editar(d.dataset.id); };
+}
+async function imagen(src) {
+  const bmp = await createImageBitmap(src, { imageOrientation: 'from-image' }).catch(() => null);
+  return bmp || await new Promise((r, j) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = j; i.src = src instanceof Blob ? URL.createObjectURL(src) : src; });
+}
+async function aBlob(img, rot = 0) {
+  const M = 2000, w0 = img.width, h0 = img.height, s = Math.min(1, M / Math.max(w0, h0));
+  const w = Math.round(w0 * s), h = Math.round(h0 * s), c = document.createElement('canvas');
+  const r = rot % 2 !== 0; c.width = r ? h : w; c.height = r ? w : h; const x = c.getContext('2d');
+  x.translate(c.width / 2, c.height / 2); x.rotate(rot * Math.PI / 2); x.drawImage(img, -w / 2, -h / 2, w, h);
+  let b = await new Promise(res => c.toBlob(res, 'image/webp', 0.86));
+  if (!b || b.type !== 'image/webp') b = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.88));
+  return { b, o: c.width >= c.height ? 'H' : 'V' };
+}
+async function subir(b) {
+  const ext = b.type === 'image/webp' ? 'webp' : 'jpg', path = `cuadros/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+  const { error } = await sb.storage.from('tienda').upload(path, b, { contentType: b.type, cacheControl: '31536000' });
+  if (error) throw error; return sb.storage.from('tienda').getPublicUrl(path).data.publicUrl;
+}
+async function nuevos(files) {
+  if (!files.length) return; const pg = $('#pg'); pg.style.display = 'block'; const hechos = [];
+  for (let i = 0; i < files.length; i++) {
+    pg.textContent = `Subiendo ${i + 1} de ${files.length}…`;
+    try { const { b, o } = await aBlob(await imagen(files[i])); const foto = await subir(b);
+      const { data, error } = await sb.from('cuadros').insert({ tema, orientacion: o, foto }).select().single();
+      if (error) throw error; C.unshift(data); hechos.push(data.codigo);
+    } catch (er) { console.error(er); toast('No se pudo subir una foto'); }
+  }
+  pg.style.display = 'none'; ver = 'disp'; pinta();
+  if (hechos.length) listo(hechos);
+}
+function listo(cs) {
+  const d = document.createElement('div'); d.className = 'ok';
+  d.innerHTML = `<div style="font-size:15px;opacity:.8;margin-bottom:10px">✓ ${cs.length > 1 ? cs.length + ' cuadros en la galería' : 'Cuadro en la galería'}</div>
+  <div class="k">${cs.length > 1 ? cod(Math.min(...cs)) + '<br><span style="font-size:40px">a</span><br>' + cod(Math.max(...cs)) : cod(cs[0])}</div>
+  <p>Escribe ${cs.length > 1 ? 'cada código en su cuadro, en el mismo orden en que elegiste las fotos' : 'este código en la etiqueta del cuadro'}.</p>
+  <button class="btn am" style="max-width:320px" id="sg">📷 Siguiente cuadro</button><button class="btn gh" style="max-width:320px;margin-top:10px;background:#ffffff22;color:#fff" id="cl">Listo</button>`;
+  document.body.appendChild(d);
+  d.querySelector('#sg').onclick = () => { d.remove(); $('#cam').click(); };
+  d.querySelector('#cl').onclick = () => d.remove();
+}
+$('#cam').onchange = e => { nuevos([...e.target.files]); e.target.value = ''; };
+$('#gal').onchange = e => { nuevos([...e.target.files]); e.target.value = ''; };
+function editar(id) {
+  const c = C.find(x => x.id === id); let t = c.tema;
+  const o = document.createElement('div'); o.className = 'ov'; document.body.appendChild(o); document.body.style.overflow = 'hidden';
+  const cerrar = () => { o.remove(); document.body.style.overflow = ''; };
+  o.onclick = e => { if (e.target === o) cerrar(); };
+  const draw = () => {
+    o.innerHTML = `<div class="dlg"><div style="display:flex;align-items:center"><div class="code" style="flex:1;text-align:left">${cod(c.codigo)}</div><button class="btn gh" style="width:auto;padding:8px 14px" id="x">✕</button></div>
+    <img src="${esc(c.foto)}"><div style="color:var(--m);font-size:13px;margin:8px 0">${c.orientacion === 'V' ? 'Vertical' : 'Horizontal'} · cargado ${new Date(c.creado).toLocaleDateString('es-VE')}${c.vendido ? ' · <b style="color:#c0392b">VENDIDO</b>' : ''}</div>
+    <b>Tema</b><div class="chips" id="te">${temas().map(x => `<button data-t="${esc(x)}" class="${x === t ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>
+    <div class="row"><button class="btn gh" id="rt">↻ Girar foto</button><button class="btn gh" id="rp">📷 Cambiar foto</button></div>
+    <div class="row">${c.vendido ? '<button class="btn" id="vd">↩︎ Volver a la galería</button>' : '<button class="btn am" id="vd">✓ Marcar vendido</button>'}</div>
+    <div class="row"><button class="btn rd" id="del">Eliminar</button></div><input type="file" id="rf" accept="image/*" hidden></div>`;
+    o.querySelector('#x').onclick = cerrar;
+    o.querySelector('#te').onclick = async e => { const b = e.target.closest('button'); if (!b) return; t = b.dataset.t;
+      const { error } = await sb.from('cuadros').update({ tema: t }).eq('id', id); if (error) return toast(error.message); c.tema = t; draw(); pinta(); };
+    const cambia = async (src, rot) => { toast('Guardando…');
+      try { const { b, o: or } = await aBlob(await imagen(src), rot); const foto = await subir(b);
+        const { error } = await sb.from('cuadros').update({ foto, orientacion: or }).eq('id', id); if (error) throw error;
+        c.foto = foto; c.orientacion = or; draw(); pinta(); toast('Listo ✓'); } catch (er) { console.error(er); toast('No se pudo guardar'); } };
+    o.querySelector('#rt').onclick = async () => { const r = await fetch(c.foto); cambia(await r.blob(), 1); };
+    o.querySelector('#rp').onclick = () => o.querySelector('#rf').click();
+    o.querySelector('#rf').onchange = e => e.target.files[0] && cambia(e.target.files[0], 0);
+    o.querySelector('#vd').onclick = async () => { const v = !c.vendido;
+      const { error } = await sb.from('cuadros').update({ vendido: v, vendido_en: v ? new Date().toISOString() : null }).eq('id', id); if (error) return toast(error.message);
+      c.vendido = v; cerrar(); pinta(); toast(v ? cod(c.codigo) + ' vendido · ya no sale en la galería' : 'De vuelta en la galería'); };
+    o.querySelector('#del').onclick = async () => { if (!confirm(`¿Eliminar ${cod(c.codigo)}? Si se vendió, mejor márcalo como vendido.`)) return;
+      const { error } = await sb.from('cuadros').delete().eq('id', id); if (error) return toast(error.message);
+      C = C.filter(x => x.id !== id); cerrar(); pinta(); toast('Eliminado'); };
+  };
+  draw();
+}
+boot();
+</script>
+</body>
+</html>
